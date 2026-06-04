@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+:root {
+  --background: #0d0c0c;
+  --foreground: #f5efe6;
+  --accent: #c5a880;
+  --grid-color: rgba(197, 168, 128, 0.04);
+}
+.main{
+    height: 100vh;
+    .cube{
+        height: 100%;
+    }
+}
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  font-family: var(--font-sans), sans-serif;
+}
+
+/* Typography */
+.font-serif {
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+}
+
+.font-sans {
+  font-family: 'Inter', 'Helvetica Neue', sans-serif;
+}
+
+/* Scrollbar Hiding */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Dense Architectural Grid Background */
+.bg-architect-grid {
+  background-image: 
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 60px 60px;
+  background-position: center center;
+}
+
+/* 3D Tools */
+.perspective-container {
+  perspective: 1500px;
+  transform-style: preserve-3d;
+}
+
+.transform-3d {
+  transform-style: preserve-3d;
+}
+
+/* Glass Panels */
+.glass-panel {
+  background: rgba(20, 18, 17, 0.6);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(197, 168, 128, 0.1);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Specific Door Transition Components */
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50vw;
+  background: #11100f;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-left: 1px solid rgba(197, 168, 128, 0.15);
+  border-right: 1px solid rgba(197, 168, 128, 0.15);
+}
+
+.door-left {
+  left: 0;
+  justify-content: flex-end;
+}
+
+.door-right {
+  right: 0;
+  justify-content: flex-start;
+}
+
+.door-center-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+}
+.door-left .door-center-line { right: 0; }
+.door-right .door-center-line { left: 0; }
+
+/* Parallax Utilities */
+.parallax-slow {
+  transition: transform 0.1s linear;
+}
