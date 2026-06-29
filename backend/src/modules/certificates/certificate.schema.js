@@ -31,14 +31,8 @@ const certificateSchema = new mongoose.Schema(
       trim: true,
     },
     image: {
-      url: {
-        type: String,
-        trim: true,
-      },
-      public_id: {
-        type: String,
+     type:String,
       trim: true,
-    },
     },
   },
   {

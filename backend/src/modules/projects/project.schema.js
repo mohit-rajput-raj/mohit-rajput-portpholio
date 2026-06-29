@@ -26,17 +26,12 @@ const projectSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
-    image: [{
-      url:{
+    images: [
+      {
         type: String,
         trim: true,
       },
-     
-      public_id:{
-        type: String,
-        trim: true,
-      }
-    }],
+    ],
     isFeatured: {
       type: Boolean,
       default: false,
