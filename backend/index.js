@@ -26,8 +26,8 @@ app.use(urlencoded({ extended: true }));
 app.use(cors({origin:[
   "http://localhost:3005",
   "http://localhost:3001",
-  process.env.USER_FRONTEND_URL,
-  process.env.USER_ADMIN_URL,
+  process.env.FRONTEND_URL_USER,
+  process.env.FRONTEND_URL_ADMIN,
 
 ]}));
 
