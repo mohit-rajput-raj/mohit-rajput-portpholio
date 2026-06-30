@@ -16,20 +16,21 @@ import resumeRoutes from "./src/modules/resumes/resume.route.js";
 import analyticsRoutes from "./src/modules/analytics/analytics.route.js";
 
 dotenv.config();
-dbconnect();
 
 const app = express();
 const PORT = process.env.PORT || 8080;
 
 app.use(express.json());
 app.use(urlencoded({ extended: true }));
-app.use(cors({origin:[
-  "http://localhost:3005",
-  "http://localhost:3001",
-  process.env.FRONTEND_URL_USER,
-  process.env.FRONTEND_URL_ADMIN,
 
-]}));
+app.use(
+  cors({
+    origin: [
+      process.env.FRONTEND_URL_USER,
+      process.env.FRONTEND_URL_ADMIN,
+    ],
+  })
+);
 
 app.get("/", (req, res) => {
   res.send("Hello World!");
@@ -47,6 +48,17 @@ app.use("/api/testimonials", testimonialRoutes);
 app.use("/api/resumes", resumeRoutes);
 app.use("/api/analytics", analyticsRoutes);
 
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+async function startServer() {
+  try {
+    await dbconnect();
+
+    app.listen(PORT, () => {
+      console.log(`Server is running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Database connection failed:", error);
+    process.exit(1);
+  }
+}
+
+startServer();
