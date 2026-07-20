@@ -47,7 +47,7 @@ export default function Portfolio() {
         <AboutSection scrollY={scrollY} />
       </Suspense>
 
-      <DoorTransitionSection scrollY={scrollY} />
+      {/* <DoorTransitionSection scrollY={scrollY} /> */}
 
       <Suspense fallback={<SectionLoader />}>
         <SkillsSection scrollY={scrollY} />

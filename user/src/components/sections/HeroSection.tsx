@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+import Script from "next/script";
 import { useSocialLinks, useActiveResume } from "@/hooks/usePortfolioData";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Download, ExternalLink } from "lucide-react";
@@ -19,9 +20,24 @@ function HeroInner({ scrollY }: { scrollY: number }) {
 
   return (
     <div className="relative h-screen w-full bg-architect-grid">
+      {/* Spline 3D Background */}
+      <Script
+        type="module"
+        src="https://unpkg.com/@splinetool/viewer/build/spline-viewer.js"
+        strategy="afterInteractive"
+      />
+      <div className="absolute inset-0 z-0">
+        {/* @ts-ignore - spline-viewer is a web component */}
+        <spline-viewer
+          url="https://prod.spline.design/FVZWbQH2B6ndj9UU/scene.splinecode"
+          events-target="global"
+          style={{ width: '100%', height: '100%' }}
+        />
+      </div>
+
       <div
         ref={ref}
-        className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden"
+        className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden z-10"
         style={{
           opacity: 1 - progress * 1.5,
           transform: `scale(${1 - progress * 0.1}) translateY(${progress * 100}px)`,

@@ -52,7 +52,7 @@ function ProjectsInner({ scrollY }: { scrollY: number }) {
           <div className="mt-32"><EmptyState title="No Projects Yet" description="Projects will appear here once published." /></div>
         ) : (
           <div className="flex gap-16 px-12 md:px-24 w-max mt-32" style={{ transform: `translateX(calc(${progress * -100}% + ${progress * 50}vw))` }}>
-            {sorted.map((project, i) => (
+            {sorted.toReversed().map((project, i) => (
               <div key={project._id} className="w-[80vw] md:w-[50vw] max-w-2xl shrink-0 group cursor-pointer">
                 <div className="w-full aspect-[4/3] bg-[#1a1816] rounded-sm overflow-hidden relative mb-8 border border-white/5">
                   {project.images?.[0] ? (

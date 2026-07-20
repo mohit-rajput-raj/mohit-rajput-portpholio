@@ -2,6 +2,7 @@
 import React from "react";
 import { useWorkExperience, useProjects, useCertificates } from "@/hooks/usePortfolioData";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import Script from "next/script";
 
 function AboutInner({ scrollY }: { scrollY: number }) {
   const { data: workExp } = useWorkExperience();
@@ -10,8 +11,8 @@ function AboutInner({ scrollY }: { scrollY: number }) {
 
   const yearsExp = workExp && workExp.length > 0
     ? Math.max(1, new Date().getFullYear() - new Date(
-        workExp.reduce((oldest, w) => (new Date(w.startDate) < new Date(oldest.startDate) ? w : oldest)).startDate
-      ).getFullYear())
+      workExp.reduce((oldest, w) => (new Date(w.startDate) < new Date(oldest.startDate) ? w : oldest)).startDate
+    ).getFullYear())
     : "—";
   const projectCount = projects?.length ?? "—";
   const certCount = certs?.length ?? "—";
@@ -25,7 +26,7 @@ function AboutInner({ scrollY }: { scrollY: number }) {
       </div>
 
       <div className="sticky top-0 h-screen flex items-center justify-center px-8 md:px-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 w-full max-w-7xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 w-full max-w-7xl items-center">
           <div className="flex flex-col justify-center">
             <h2 className="font-serif text-5xl md:text-7xl mb-8 leading-tight section-reveal">
               Shaping digital<br />spaces with<br />intent.
@@ -36,7 +37,34 @@ function AboutInner({ scrollY }: { scrollY: number }) {
             </p>
           </div>
 
-          <div className="flex items-center justify-center">
+          {/* Spline Model Container with explicit bounds and aspect ratio */}
+          <div className="relative w-full h-[550px] md:h-[600px] flex items-center justify-center overflow-hidden">
+            <Script
+              type="module"
+              src="https://unpkg.com/@splinetool/viewer/build/spline-viewer.js"
+              strategy="afterInteractive"
+            />
+            {/* @ts-ignore - spline-viewer is a web component */}
+            <spline-viewer
+              url="https://prod.spline.design/fJ2ptJKzT-sDkpfO/scene.splinecode"
+              events-target="global"
+              style={{ width: '100%', height: '100%', display: 'block', scale: '0.5' }}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function AboutSection({ scrollY }: { scrollY: number }) {
+  return (
+    <ErrorBoundary sectionName="About">
+      <AboutInner scrollY={scrollY} />
+    </ErrorBoundary>
+  );
+}
+{/* <div className="flex items-center justify-center">
             <div className="glass-panel p-12 rounded-2xl w-full max-w-md relative overflow-hidden">
               <div className="relative z-10 flex flex-col gap-10">
                 <div className="border-l-2 border-[#c5a880] pl-6">
@@ -53,17 +81,4 @@ function AboutInner({ scrollY }: { scrollY: number }) {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export default function AboutSection({ scrollY }: { scrollY: number }) {
-  return (
-    <ErrorBoundary sectionName="About">
-      <AboutInner scrollY={scrollY} />
-    </ErrorBoundary>
-  );
-}
+          </div> */}

@@ -7,6 +7,7 @@ import { SectionLoader } from "@/components/LoadingSkeleton";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import type { Skill } from "@/lib/types";
+import { CometCard } from "../ui/comet-card";
 
 function SkillDetailView({ skill, onClose }: { skill: { category: string; skills: Skill[] }; onClose: () => void }) {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -123,6 +124,8 @@ function SkillsInner({ scrollY }: { scrollY: number }) {
               {grouped.map((group, index) => {
                 const angle = (360 / grouped.length) * index;
                 return (
+                  // <CometCard>
+
                   <div key={group.category} className="absolute top-0 left-0 w-full h-full transform-3d cursor-pointer group" style={{ transform: `rotateY(${angle}deg) translateZ(${radius}px)` }} onClick={() => setSelectedCategory(group)}>
                     <div className="glass-panel w-full h-full p-8 rounded-xl flex flex-col items-center justify-center text-center gap-6 border-t border-[#c5a880]/20 hover:border-[#c5a880] transition-colors duration-300">
                       <div className="w-12 h-12 rounded-full border border-[#c5a880]/30 flex items-center justify-center text-[#c5a880] opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300 font-mono text-lg">
@@ -132,6 +135,7 @@ function SkillsInner({ scrollY }: { scrollY: number }) {
                       <p className="font-mono text-[10px] text-[#c5a880] tracking-widest uppercase">{group.skills.length} Skills</p>
                     </div>
                   </div>
+                  // </CometCard>
                 );
               })}
             </div>
